@@ -1,0 +1,8 @@
+main { max-width: 720px; margin: 2rem auto; font-family: Arial, sans-serif; padding: 0 1rem; }
+h1 { margin-bottom: .25rem; }
+.sub { color: #555; }
+button { padding: .4rem .9rem; margin: .5rem 0 1rem; cursor: pointer; }
+table { width: 100%; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+th { background: #f0f0f0; }
+.error { color: #b00020; font-weight: bold; }

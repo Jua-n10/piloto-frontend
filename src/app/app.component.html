@@ -1,0 +1,28 @@
+<main>
+  <h1>Asignaturas</h1>
+  <p class="sub">Piloto de despliegue: este listado lo entrega el backend en <code>/api/asignaturas</code>.</p>
+  <button (click)="cargar()" [disabled]="cargando">Recargar</button>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  } @else if (asignaturas.length === 0 && !cargando) {
+    <p>No hay asignaturas registradas.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr><th>Id</th><th>Nombre</th><th>Créditos</th><th>Semestre</th><th>Activa</th></tr>
+      </thead>
+      <tbody>
+        @for (a of asignaturas; track a.asignaturaId) {
+          <tr>
+            <td>{{ a.asignaturaId }}</td>
+            <td>{{ a.nombre }}</td>
+            <td>{{ a.numCredito }}</td>
+            <td>{{ a.semestreAsignatura }}</td>
+            <td>{{ a.estado ? 'Sí' : 'No' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</main>
