@@ -8,7 +8,7 @@ FROM node:22 AS build
 WORKDIR /app
 ENV NODE_OPTIONS=--max-old-space-size=4096
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build -- --configuration production
 # Toma la carpeta de salida sea cual sea el nombre del proyecto y exige index.html.
