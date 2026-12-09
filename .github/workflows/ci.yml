@@ -16,15 +16,17 @@ jobs:
       - name: Node.js 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
 
+      # --ignore-scripts evita que los paquetes ejecuten scripts al instalar (recomendacion de seguridad).
+      # Si un paquete de su proyecto necesita ese script, quitar esta opcion.
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       # Si su karma.conf.js no define ChromeHeadless, ajustar el nombre del navegador.
       - name: Pruebas unitarias
-        run: npx ng test --watch=false --browsers=ChromeHeadless
+        run: npx --no-install ng test --watch=false --browsers=ChromeHeadless
 
       - name: Compilar para produccion
         run: npm run build -- --configuration production
